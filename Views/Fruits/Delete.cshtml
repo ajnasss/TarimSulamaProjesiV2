@@ -1,0 +1,28 @@
+@model TarimSulamaProjesiV2.Models.Fruit
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="~/css/tss.css">
+    <title>Meyve Sil</title>
+</head>
+<body>
+    <h2>Meyve Sil</h2>
+
+    <p>Bu meyveyi silmek istediğinizden emin misiniz?</p>
+
+    <div>
+        <p><strong>Adı:</strong> @Model.Name</p>
+        <p><strong>Renk:</strong> @Model.Color</p>
+        <p><strong>Su Gereksinimi:</strong> @Model.WaterRequirement litre</p>
+    </div>
+
+    <form asp-action="Delete" method="post">
+        <input asp-for="Id" type="hidden" />
+        <button type="submit" class="btn btn-danger">Sil</button>
+        <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+    </form>
+</body>
+</html>

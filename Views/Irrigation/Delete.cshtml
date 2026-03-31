@@ -1,0 +1,18 @@
+@model TarimSulamaProjesiV2.Models.IrrigationSchedule
+
+@{
+    ViewData["Title"] = "Sulama Programını Sil";
+}
+
+<h2>Sulama Programını Sil</h2>
+
+<div>
+    <p><strong>Ürün Türü:</strong> @Model.ItemType</p>
+    <p><strong>Program Zamanı:</strong> @Model.ScheduleTime</p>
+    <p><strong>Süre (dk):</strong> @Model.Duration</p>
+</div>
+
+<form method="post" asp-action="Delete" asp-route-id="@Model.Id">
+    <button type="submit" class="btn btn-danger">Sil</button>
+    <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+</form>

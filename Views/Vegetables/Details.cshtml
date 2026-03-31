@@ -1,0 +1,13 @@
+@model TarimSulamaProjesiV2.Models.Vegetables
+
+<h2>Sebze Detayları</h2>
+
+<div>
+    <p><strong>Adı:</strong> @Model.Name</p>
+    <p><strong>Mevsim:</strong> @Model.Season</p>
+    <p><strong>Su Gereksinimi:</strong> @Model.WaterRequirement litre</p>
+    <p><strong>Resim URL:</strong></p>
+    <img src="@Model.ImageUrl" alt="@Model.Name" style="width: 150px; height: auto;" />
+</div>
+
+<a asp-action="Index" class="btn btn-secondary">Geri Dön</a>

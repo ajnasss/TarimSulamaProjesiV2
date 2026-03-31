@@ -1,0 +1,15 @@
+@model TarimSulamaProjesiV2.Models.ErrorViewModel
+
+@{
+    ViewData["Title"] = "Hata";
+}
+
+<h1 class="text-danger">Hata Oluştu.</h1>
+<p>Üzgünüz, bir hata oluştu. Daha sonra tekrar deneyiniz.</p>
+
+@if (Model?.RequestId != null)
+{
+    <p>
+        <strong>Request ID:</strong> <code>@Model.RequestId</code>
+    </p>
+}

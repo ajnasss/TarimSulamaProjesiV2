@@ -1,0 +1,56 @@
+@model TarimSulamaProjesiV2.Models.User
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kullanıcı Profili</title>
+    <link rel="stylesheet" href="~/css/tss.css">
+</head>
+<body>
+    <div class="header">
+        <div class="profile">
+            <p><span class="profile-icon">👤</span>Kullanıcı Profili</p>
+        </div>
+        <div class="settings">
+            <p><span class="settings-icon">⚙️</span></p> 
+        </div>
+    </div>
+  
+    <div class="main-container1">
+        <!-- Hava Durumu Box -->
+        <div class="info-box blue">
+            <p><span class="cloud-icon">☁</span>
+            <div>
+                <p>Çok Bulutlu</p>
+                <p>Y: 14, D: 5</p>
+            </div></p>
+        </div>
+
+        <!-- Takvim Box -->
+        <div class="info-box red">
+            <p><span class="calender-icon">🗓️</span>
+            <div>
+                <p>@DateTime.Now.ToString("dd MMMM yyyy")</p>
+                <p>@DateTime.Now.ToString("dddd")</p>
+            </div></p>
+        </div>
+    </div>
+    
+    <div class="main-container2">
+        <!-- Sebze/Meyve Box -->
+        <div class="info-box yellow">
+            <p>
+                <a asp-action="Index" asp-controller="Vegetables">SEBZE</a><span class="arrow">🥦</span>
+            </p>
+        </div>
+
+        <div class="info-box yellow">
+            <p>
+                <a asp-action="Index" asp-controller="Fruits">MEYVE</a><span class="arrow">🍓</span>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

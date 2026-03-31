@@ -1,0 +1,78 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - Tarım Sulama Sistemi</title>
+    <link rel="stylesheet" href="~/css/site.css">
+    <style>
+        /* Arka Plan Stili */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            color: white; /* Yazı rengi beyaz */
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8); /* Yazıya gölge efekti */
+            background-image: url('https://www.ziraatbank.com.tr/PublishingImages/Subpage/girisimci/krediler/modern-basincli-sulama-kredileri.jpg'); /* Resmin URL'sini buraya ekleyin */
+            background-size: cover; /* Arka planın tüm alanı kaplaması sağlanır */
+            background-position: center; /* Resim ortalanır */
+            background-repeat: no-repeat; /* Resmin tekrar etmesi engellenir */
+        }
+
+        header, footer {
+            background-color: rgba(0, 0, 0, 0.5); /* Header ve footer için yarı saydam arka plan */
+            padding: 10px 20px;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+        }
+
+            nav ul li {
+                margin-right: 20px;
+            }
+
+                nav ul li a {
+                    color: white;
+                    text-decoration: none;
+                    font-weight: bold;
+                }
+
+                    nav ul li a:hover {
+                        text-decoration: underline;
+                    }
+
+        main {
+            padding: 20px;
+            z-index: 1; /* İçerik resmin önünde yer alır */
+        }
+
+        footer {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="/">Anasayfa</a></li>
+                <li><a href="/Fruits">Meyveler</a></li>
+                <li><a href="/Vegetables">Sebzeler</a></li>
+                <li><a href="/Irrigation">Sulama</a></li>
+                <li><a href="/Users">Kullanıcılar</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main role="main">
+        @RenderBody()
+    </main>
+    <footer>
+        <p>&copy; 2024 - Tarım Sulama Sistemi</p>
+    </footer>
+    <script src="~/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+@model IEnumerable<TarimSulamaProjesiV2.Models.IrrigationSchedule>
+
+<h2>Geçmiş Sulama Programları</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Tür</th>
+            <th>Program Zamanı</th>
+            <th>Süre</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var schedule in Model)
+        {
+            <tr>
+                <td>@schedule.Id</td>
+                <td>@schedule.ItemType</td>
+                <td>@schedule.ScheduleTime.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>@schedule.Duration dakika</td>
+            </tr>
+        }
+    </tbody>
+</table>

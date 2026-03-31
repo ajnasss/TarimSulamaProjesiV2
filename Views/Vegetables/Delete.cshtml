@@ -1,0 +1,17 @@
+@model TarimSulamaProjesiV2.Models.Vegetables
+
+<h2>Sebze Sil</h2>
+
+<p>Bu sebzeyi silmek istediğinizden emin misiniz?</p>
+
+<p><strong>Adı:</strong> @Model.Name</p>
+<p><strong>Mevsim:</strong> @Model.Season</p>
+<p><strong>Su Gereksinimi:</strong> @Model.WaterRequirement litre</p>
+<p><strong>Resim:</strong></p>
+<img src="@Model.ImageUrl" alt="@Model.Name" style="width: 150px; height: auto;" />
+
+<form asp-action="Delete" method="post">
+    <input asp-for="Id" type="hidden" />
+    <button type="submit" class="btn btn-danger">Sil</button>
+    <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+</form>

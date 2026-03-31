@@ -1,0 +1,128 @@
+/* Genel Stil */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f9f9f9;
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+header {
+    background-color: #4CAF50;
+    color: white;
+    text-align: center;
+    padding: 1.5rem 1rem;
+    font-size: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Navigasyon */
+nav {
+    background-color: #388E3C;
+}
+
+    nav ul {
+        list-style-type: none;
+        display: flex;
+        justify-content: center;
+        padding: 0.5rem;
+    }
+
+        nav ul li {
+            margin: 0 10px;
+        }
+
+            nav ul li a {
+                color: white;
+                text-decoration: none;
+                font-size: 1rem;
+                padding: 0.5rem 1rem;
+                transition: background-color 0.3s ease, color 0.3s ease;
+                border-radius: 5px;
+            }
+
+                nav ul li a:hover {
+                    background-color: #66BB6A;
+                    color: #f9f9f9;
+                }
+
+/* Ana İçerik */
+main {
+    flex: 1;
+    padding: 20px;
+    background-color: #fff;
+    margin: 20px auto;
+    width: 90%;
+    max-width: 1200px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    background-color: #333;
+    color: white;
+    padding: 1rem;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+    font-size: 0.9rem;
+}
+
+    footer a {
+        color: #4CAF50;
+        text-decoration: none;
+    }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+/* Buton Stili */
+button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin: 10px 0;
+    font-size: 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+    button:hover {
+        background-color: #388E3C;
+        transform: translateY(-2px);
+    }
+
+    button:active {
+        background-color: #2E7D32;
+        transform: translateY(1px);
+    }
+
+/* Responsive Stil */
+@media (max-width: 768px) {
+    nav ul {
+        flex-direction: column;
+    }
+
+        nav ul li {
+            margin: 10px 0;
+        }
+
+    main {
+        width: 95%;
+        padding: 10px;
+    }
+}

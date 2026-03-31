@@ -1,0 +1,146 @@
+@model IEnumerable<TarimSulamaProjesiV2.Models.Vegetables>
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <title>Elinizdeki Sebzeler</title>
+    <style>
+        .container {
+            margin-top: 12px;
+        }
+
+        .form-section {
+            margin: 10px 0;
+        }
+
+        .start-button {
+            margin-top: 10px;
+            display: block;
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+            .start-button:hover {
+                background-color: #45a049;
+            }
+
+        .timer {
+            margin-top: 15px;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <h2 class="my-4 text-center">Elinizdeki Sebzeler</h2>
+
+        <div class="row">
+            @foreach (var vegetable in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <img src="@vegetable.ImageUrl" alt="@vegetable.Name" class="card-img-top" style="height: 200px; object-fit: cover;">
+                        <div class="card-body">
+                            <h5 class="card-title">@vegetable.Name</h5>
+                            <p><strong>Mevsim:</strong> @vegetable.Season</p>
+                            <p><strong>Su Gereksinimi:</strong> @vegetable.WaterRequirement litre</p>
+                            <div class="d-flex justify-content-between">
+                                <a asp-action="Edit" asp-route-id="@vegetable.Id" class="btn btn-warning btn-sm">Düzenle</a>
+                                <a asp-action="Delete" asp-route-id="@vegetable.Id" class="btn btn-danger btn-sm">Sil</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="d-flex justify-content-center mb-4">
+            <a asp-action="Create" class="btn btn-primary">+ Sebze Ekle</a>
+        </div>
+
+        <!-- Form Bölümü -->
+        <div class="container">
+            <div class="form-section">
+                <label for="selectedItem">Seçilen Sebze:</label>
+                <select id="selectedItem" class="form-control">
+                    @foreach (var veg in Model)
+                    {
+                        <option value="@veg.Id">@veg.Name</option>
+                    }
+                </select>
+            </div>
+
+            <div class="form-section">
+                <label for="irrigationTime">Sulama Süresi (saniye):</label>
+                <input type="number" id="irrigationTime" class="form-control" min="1">
+            </div>
+        </div>
+
+        <button class="start-button" onclick="startIrrigation()">Sulamayı Başlat 💧</button>
+
+        <!-- Sayaç ve Su Harcama Bilgisi -->
+        <div class="timer hidden" id="timerSection">
+            <p>Geçen Süre: <span id="elapsedTime">0</span> saniye</p>
+            <p>Harcanan Su Miktarı: <span id="waterUsed">0</span> litre</p>
+        </div>
+    </main>
+
+    <script>
+        let selectedItem = document.getElementById("selectedItem").value;
+        let timer = null;
+        let elapsedTime = 0;
+        const sprinklerRate = 0.5; // Saniyede harcanan su miktarı (litre)
+
+        function selectItem(itemName) {
+            document.getElementById("selectedItem").value = itemName;
+            selectedItem = itemName;
+        }
+
+        function startIrrigation() {
+            const irrigationTime = parseInt(document.getElementById("irrigationTime").value);
+            console.log(selectedItem);
+            if (!selectedItem) {
+                alert("Lütfen bir sebze seçin.");
+                return;
+            }
+            if (isNaN(irrigationTime) || irrigationTime <= 0) {
+                alert("Lütfen geçerli bir sulama süresi girin.");
+                return;
+            }
+
+            elapsedTime = 0;
+            document.getElementById("elapsedTime").textContent = elapsedTime;
+            document.getElementById("waterUsed").textContent = (0).toFixed(2);
+
+            clearInterval(timer);
+            document.getElementById("timerSection").classList.remove("hidden");
+
+            timer = setInterval(() => {
+                if (elapsedTime >= irrigationTime) {
+                    clearInterval(timer);
+                    alert("Sulama tamamlandı!");
+                    return;
+                }
+                elapsedTime++;
+                document.getElementById("elapsedTime").textContent = elapsedTime;
+                const waterUsed = elapsedTime * sprinklerRate;
+                document.getElementById("waterUsed").textContent = waterUsed.toFixed(2);
+            }, 1000);
+        }
+    </script>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

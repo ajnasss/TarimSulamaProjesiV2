@@ -1,0 +1,28 @@
+@model TarimSulamaProjesiV2.Models.User
+
+@{
+    ViewData["Title"] = "Yeni Kullanıcı Ekle";
+}
+
+<h2>Yeni Kullanıcı Ekle</h2>
+
+<form method="post" asp-action="Create">
+    <div>
+        <label>Kullanıcı Adı</label>
+        <input asp-for="Username" required />
+    </div>
+    <div>
+        <label>Şifre</label>
+        <input asp-for="Password" type="password" required />
+    </div>
+    <div>
+        <label>Email</label>
+        <input asp-for="Email" type="email" required />
+    </div>
+    <div>
+        <label>Rol</label>
+        <input asp-for="Role" required />
+    </div>
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+</form>
+<a asp-action="Index" class="btn btn-secondary">Geri Dön</a>

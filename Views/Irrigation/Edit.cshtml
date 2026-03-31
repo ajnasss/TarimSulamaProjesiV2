@@ -1,0 +1,28 @@
+@model TarimSulamaProjesiV2.Models.IrrigationSchedule
+
+@{
+    ViewData["Title"] = "Sulama Programını Düzenle";
+}
+
+<h2>Sulama Programını Düzenle</h2>
+
+<form method="post" asp-action="Edit" asp-route-id="@Model.Id">
+    <div class="form-group">
+        <label for="ItemType">Ürün Türü</label>
+        <select asp-for="ItemType" class="form-control">
+            <option value="Fruit" selected="@(Model.ItemType == "Fruit")">Meyve</option>
+            <option value="Vegetable" selected="@(Model.ItemType == "Vegetable")">Sebze</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="ScheduleTime">Program Zamanı</label>
+        <input asp-for="ScheduleTime" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label for="Duration">Süre (dk)</label>
+        <input asp-for="Duration" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Güncelle</button>
+</form>
+
+<a asp-action="Index" class="btn btn-secondary">Geri Dön</a>

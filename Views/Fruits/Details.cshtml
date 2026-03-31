@@ -1,0 +1,22 @@
+@model TarimSulamaProjesiV2.Models.Fruit
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="~/css/tss.css">
+    <title>Meyve Detayları</title>
+</head>
+<body>
+    <h2>Meyve Detayları</h2>
+
+    <div>
+        <p><strong>Adı:</strong> @Model.Name</p>
+        <p><strong>Renk:</strong> @Model.Color</p>
+        <p><strong>Su Gereksinimi:</strong> @Model.WaterRequirement litre</p>
+    </div>
+
+    <a asp-action="Index" class="btn btn-secondary">Geri Dön</a>
+</body>
+</html>

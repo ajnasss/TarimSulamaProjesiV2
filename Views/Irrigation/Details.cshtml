@@ -1,0 +1,16 @@
+@model TarimSulamaProjesiV2.Models.IrrigationSchedule
+
+@{
+    ViewData["Title"] = "Sulama Program Detayları";
+}
+
+<h2>Sulama Program Detayları</h2>
+
+<div>
+    <p><strong>Ürün Türü:</strong> @Model.ItemType</p>
+    <p><strong>Program Zamanı:</strong> @Model.ScheduleTime</p>
+    <p><strong>Süre (dk):</strong> @Model.Duration</p>
+</div>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Düzenle</a>
+<a asp-action="Index" class="btn btn-secondary">Geri Dön</a>
